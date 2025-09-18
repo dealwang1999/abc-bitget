@@ -2,7 +2,7 @@ import hmacSHA256 from 'crypto-js/hmac-sha256';
 import Base64 from 'crypto-js/enc-base64';
 
 class CheckSign {
-  static secretKey = "52adc76d77a4be0a741e0ba3a31896692f879662c9504161a664672cc4571932"
+  static secretKey = '52adc76d77a4be0a741e0ba3a31896692f879662c9504161a664672cc4571932';
 
   /**
    * 生成签名
@@ -17,7 +17,7 @@ class CheckSign {
   static generate(method, requestPath, queryString, body) {
     try {
       // 转换为大写
-      const timestamp = Math.round(new Date())
+      const timestamp = Math.round(new Date());
       method = method.toUpperCase();
 
       // 处理空值
@@ -26,14 +26,12 @@ class CheckSign {
 
       // 构建预哈希字符串
       const preHash = timestamp + method + requestPath + queryString + body;
-    
 
       // 生成HMAC-SHA256签名
-      const hash = hmacSHA256(preHash, CheckSign.secretKey)
- 
-  
+      const hash = hmacSHA256(preHash, CheckSign.secretKey);
+
       // 转换为Base64
-      const signature =  Base64.stringify(hash);
+      const signature = Base64.stringify(hash);
 
       return signature;
     } catch (error) {
@@ -43,11 +41,11 @@ class CheckSign {
   }
 
   static get(requestPath, queryString) {
-    return CheckSign.generate("GET", requestPath, queryString)
+    return CheckSign.generate('GET', requestPath, queryString);
   }
 
   static post(requestPath, body) {
-    return CheckSign.generate("POST", requestPath, null, body)
+    return CheckSign.generate('POST', requestPath, null, body);
   }
 
   /**
@@ -62,8 +60,8 @@ class CheckSign {
       // console.log("POST sign:", sign);
 
       // GET请求签名示例
-      const sign = CheckSign.get("/api/v2/mix/account/account", "marginCoin=usdt&symbol=btcusdt");
-      console.log("GET sign:", sign);
+      const sign = CheckSign.get('/api/v2/mix/account/account', 'marginCoin=usdt&symbol=btcusdt');
+      console.log('GET sign:', sign);
 
       return sign;
     } catch (error) {
