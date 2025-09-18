@@ -1,5 +1,4 @@
 import React from 'react';
-
 import { usePublicTimeQuery } from './network/injectEndpoint';
 function App() {
   usePublicTimeQuery({});

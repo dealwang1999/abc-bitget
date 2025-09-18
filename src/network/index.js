@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 const baseQuery = async (args, api, extraOptions) => {
   console.log('aaaa===', args);
   const query = fetchBaseQuery({
-    baseUrl: 'https://api.bitget.com',
+    baseUrl: '/api',
     prepareHeaders: (headers, { getState }) => {
       headers.set('ACCESS-KEY', 'bg_eab81740714d434b8e001dda6b35f526');
       headers.set(
