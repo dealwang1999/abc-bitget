@@ -1,16 +1,16 @@
+import { AccessKey, AccessPassphrase, ProxyBaseUrl } from '@/constants';
+import CheckSign from '@/utils/checkSign';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 const baseQuery = async (args, api, extraOptions) => {
-  console.log('aaaa===', args);
+  const timestamp = Math.round(new Date());
+  const sign = CheckSign.generate(timestamp, args.method, args.url, null, args.body);
   const query = fetchBaseQuery({
-    baseUrl: '/api',
+    baseUrl: ProxyBaseUrl,
     prepareHeaders: (headers, { getState }) => {
-      headers.set('ACCESS-KEY', 'bg_eab81740714d434b8e001dda6b35f526');
-      headers.set(
-        'ACCESS-SIGN',
-        '52adc76d77a4be0a741e0ba3a31896692f879662c9504161a664672cc4571932'
-      );
-      headers.set('ACCESS-TIMESTAMP', Math.round(new Date()));
-      headers.set('ACCESS-PASSPHRASE', 'dealwang');
+      headers.set('ACCESS-KEY', AccessKey);
+      headers.set('ACCESS-SIGN', sign);
+      headers.set('ACCESS-TIMESTAMP', timestamp);
+      headers.set('ACCESS-PASSPHRASE', AccessPassphrase);
       headers.set('Content-Type', 'application/json');
       headers.set('locale', 'zh-CN');
       return headers;

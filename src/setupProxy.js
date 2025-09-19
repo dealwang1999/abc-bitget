@@ -1,10 +1,11 @@
 const { createProxyMiddleware } = require('http-proxy-middleware');
+const { BaseUrl, ProxyBaseUrl } = require('./constants');
 
 module.exports = function (app) {
   app.use(
-    '/api',
+    ProxyBaseUrl,
     createProxyMiddleware({
-      target: 'https://api.bitget.com',
+      target: BaseUrl,
       changeOrigin: true,
     })
   );

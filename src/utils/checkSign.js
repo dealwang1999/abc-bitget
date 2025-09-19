@@ -1,9 +1,9 @@
 import hmacSHA256 from 'crypto-js/hmac-sha256';
 import Base64 from 'crypto-js/enc-base64';
+import { AccessSign } from '@/constants';
 
 class CheckSign {
-  static secretKey = '52adc76d77a4be0a741e0ba3a31896692f879662c9504161a664672cc4571932';
-
+  static secretKey = AccessSign;
   /**
    * 生成签名
    * @param {string} timestamp - 时间戳
@@ -14,18 +14,19 @@ class CheckSign {
    * @param {string} secretKey - 密钥
    * @returns {string} Base64编码的签名
    */
-  static generate(method, requestPath, queryString, body) {
+  static generate(timestamp, method, requestPath, queryString, body) {
     try {
-      // 转换为大写
-      const timestamp = Math.round(new Date());
       method = method.toUpperCase();
-
-      // 处理空值
-      body = body || '';
-      queryString = queryString ? `?${queryString}` : '';
+      var data = '';
+      if (method === 'POST' && body != null) {
+        data = JSON.stringify(body);
+      } else if (method === 'GET' && queryString != null) {
+        data = queryString;
+      }
 
       // 构建预哈希字符串
-      const preHash = timestamp + method + requestPath + queryString + body;
+      const preHash = timestamp + method + requestPath + data;
+      console.log('aaaaa === xxxxx', preHash);
 
       // 生成HMAC-SHA256签名
       const hash = hmacSHA256(preHash, CheckSign.secretKey);
@@ -40,12 +41,12 @@ class CheckSign {
     }
   }
 
-  static get(requestPath, queryString) {
-    return CheckSign.generate('GET', requestPath, queryString);
+  static get(timestamp, requestPath, queryString) {
+    return CheckSign.generate(timestamp, 'GET', requestPath, queryString);
   }
 
-  static post(requestPath, body) {
-    return CheckSign.generate('POST', requestPath, null, body);
+  static post(timestamp, requestPath, body) {
+    return CheckSign.generate(timestamp, 'POST', requestPath, null, body);
   }
 
   /**
