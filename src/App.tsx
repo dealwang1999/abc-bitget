@@ -10,7 +10,14 @@ function App() {
   usePublicTimeQuery({});
   const [mixOrderPlaceOrder] = useMixOrderPlaceOrderMutation();
   const [mixAccountSetLeverage] = useMixAccountSetLeverageMutation();
-  const { sendMessage, lastMessage, readyState } = useWebSocket(PublicWebsocketDomain);
+  const { sendMessage, lastMessage, readyState } = useWebSocket(PublicWebsocketDomain, {
+    shouldReconnect: () => true,
+    reconnectInterval: 3000,
+    reconnectAttempts: 10,
+    onOpen: () => console.log('WebSocket连接已打开'),
+    onClose: () => console.log('WebSocket连接已关闭'),
+    onError: error => console.error('WebSocket错误:', error),
+  });
 
   useLayoutEffect(() => {
     if (readyState === 1) {
